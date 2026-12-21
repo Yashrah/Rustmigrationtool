@@ -1,0 +1,26 @@
+[package]
+name = "port-node"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[lib]
+name = "native"
+crate-type = ["cdylib"]
+
+[dependencies]
+port = { path = "../rust" }
+napi = { version = "3", default-features = false, features = ["napi4", "serde-json"] }
+napi-derive = "3"
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[build-dependencies]
+napi-build = "2"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+# The system strip can leave a library that newer macOS refuses to load.
+strip = "none"

@@ -1,0 +1,394 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rust-migration.dev/schemas/discovery.json",
+  "title": "Discovery document",
+  "description": "What discovery owes planning: the codebase hierarchy, its routes, its shared utils and the slot a profiling step fills.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "source",
+    "summary",
+    "hierarchy",
+    "routes",
+    "utils",
+    "skippedFiles",
+    "profile"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "0.1" },
+    "generatedAt": {
+      "type": "string",
+      "description": "UTC ISO 8601 timestamp, second precision, Z suffix. The only field that varies between runs over the same tree."
+    },
+    "source": {
+      "type": "object",
+      "required": ["repoUrl", "commit"],
+      "additionalProperties": false,
+      "properties": {
+        "repoUrl": { "type": ["string", "null"] },
+        "commit": { "type": ["string", "null"] }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["language", "files", "lines", "routes", "utils", "frameworks"],
+      "additionalProperties": false,
+      "properties": {
+        "language": { "enum": ["python", "javascript", "typescript"] },
+        "files": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Parsed source files, including test and migration modules. Files in skippedFiles are not counted."
+        },
+        "lines": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Total source lines of the parsed files."
+        },
+        "routes": { "type": "integer", "minimum": 0 },
+        "utils": { "type": "integer", "minimum": 0 },
+        "frameworks": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Sorted framework roots detected in unit effects and in the imports of files that declare routes."
+        }
+      }
+    },
+    "hierarchy": { "$ref": "#/$defs/node" },
+    "routes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/route" },
+      "description": "Sorted by file, then line."
+    },
+    "utils": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/util" },
+      "description": "Sorted by usedBy descending, then id."
+    },
+    "skippedFiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "file": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      },
+      "description": "Sorted by file. A file listed here is otherwise ignored."
+    },
+    "profile": {
+      "description": "Null from the engine. The worker replaces it with the output of engine/profile.py when DISCOVERY_PROFILE_CMD is set.",
+      "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/profile" }]
+    },
+    "routeProfile": {
+      "description": "Absent from the engine. The worker sets it to the output of engine/route_profile.py when DISCOVERY_ROUTE_PROFILE_CMD is set.",
+      "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/routeProfile" }]
+    },
+    "routeProfileError": {
+      "type": "string",
+      "description": "Set by the caller when the route profiling step ran and failed."
+    },
+    "profileError": {
+      "type": "string",
+      "description": "Set by the caller when the profiling step ran and failed."
+    }
+  },
+  "$defs": {
+    "routeProfile": {
+      "type": "object",
+      "description": "Measured cost of each route in the original Python. Every number is a measurement; notes says how each was taken.",
+      "required": [
+        "workload",
+        "python",
+        "machine",
+        "measuredAt",
+        "totals",
+        "routes",
+        "skippedRoutes",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "workload": { "type": "string" },
+        "python": { "type": "string" },
+        "machine": { "type": "string" },
+        "measuredAt": { "type": "string" },
+        "totals": {
+          "type": "object",
+          "required": ["routes", "measured", "skipped", "skippedByReason", "measuredByStatus"],
+          "additionalProperties": false,
+          "properties": {
+            "routes": { "type": "integer" },
+            "measured": { "type": "integer" },
+            "skipped": { "type": "integer" },
+            "skippedByReason": { "type": "object", "additionalProperties": { "type": "integer" } },
+            "measuredByStatus": { "type": "object", "additionalProperties": { "type": "integer" } }
+          }
+        },
+        "routes": {
+          "type": "array",
+          "description": "Sorted by median CPU time, highest first.",
+          "items": {
+            "type": "object",
+            "required": [
+              "pattern",
+              "name",
+              "view",
+              "file",
+              "unitId",
+              "status",
+              "requests",
+              "wallMs",
+              "cpuMs",
+              "peakMemoryKb",
+              "dbQueries",
+              "responseBytes"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "pattern": { "type": "string" },
+              "name": { "type": ["string", "null"] },
+              "view": { "type": "string" },
+              "file": { "type": ["string", "null"] },
+              "unitId": { "type": ["string", "null"] },
+              "status": { "type": "integer" },
+              "requests": { "type": "integer" },
+              "wallMs": { "$ref": "#/$defs/medianMin" },
+              "cpuMs": { "$ref": "#/$defs/medianMin" },
+              "peakMemoryKb": { "type": "number" },
+              "dbQueries": { "type": "integer" },
+              "responseBytes": { "type": "integer" }
+            }
+          }
+        },
+        "skippedRoutes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["pattern", "name", "view", "file", "unitId", "reason"],
+            "additionalProperties": false,
+            "properties": {
+              "pattern": { "type": "string" },
+              "name": { "type": ["string", "null"] },
+              "view": { "type": "string" },
+              "file": { "type": ["string", "null"] },
+              "unitId": { "type": ["string", "null"] },
+              "reason": { "type": "string" }
+            }
+          }
+        },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "medianMin": {
+      "type": "object",
+      "required": ["median", "min"],
+      "additionalProperties": false,
+      "properties": { "median": { "type": "number" }, "min": { "type": "number" } }
+    },
+    "profile": {
+      "type": "object",
+      "description": "Measured cost of one workload, attributed to units. Every number is a measurement; notes says how each was taken.",
+      "required": ["workload", "python", "measuredAt", "totals", "units", "byModule", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "workload": {
+          "type": "string",
+          "description": "What was run, e.g. the test runner and its labels."
+        },
+        "python": {
+          "type": "string",
+          "description": "Implementation and version that ran the workload, e.g. \"CPython 3.12.2\"."
+        },
+        "measuredAt": {
+          "type": "string",
+          "description": "UTC ISO 8601 timestamp, second precision, Z suffix."
+        },
+        "totals": {
+          "type": "object",
+          "description": "The whole workload, all iterations, measured without a profiler attached.",
+          "required": ["wallMs", "cpuMs", "peakMemoryKb"],
+          "additionalProperties": false,
+          "properties": {
+            "wallMs": { "type": "number", "minimum": 0 },
+            "cpuMs": { "type": "number", "minimum": 0 },
+            "peakMemoryKb": {
+              "type": "number",
+              "minimum": 0,
+              "description": "tracemalloc peak: Python allocations during the workload, not process RSS."
+            }
+          }
+        },
+        "units": {
+          "type": "array",
+          "maxItems": 50,
+          "description": "Units the workload entered, top 50 by selfMs descending. Times come from cProfile and include its overhead.",
+          "items": {
+            "type": "object",
+            "required": ["id", "calls", "selfMs", "cumulativeMs"],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "<file>::<Name>, as in the details document. A class owns its methods."
+              },
+              "calls": { "type": "integer", "minimum": 0 },
+              "selfMs": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Time in the unit's own code, summed over iterations."
+              },
+              "cumulativeMs": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Time in the unit and everything it calls, counted on entry from outside the unit."
+              }
+            }
+          }
+        },
+        "byModule": {
+          "type": "array",
+          "description": "Repo files by selfMs descending, test files included.",
+          "items": {
+            "type": "object",
+            "required": ["file", "selfMs", "pct"],
+            "additionalProperties": false,
+            "properties": {
+              "file": { "type": "string" },
+              "selfMs": { "type": "number", "minimum": 0 },
+              "pct": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100,
+                "description": "Share of all profiled self time, code outside the repo included."
+              }
+            }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "How each number was measured: machine, test and iteration counts, timers."
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["name", "path", "kind", "lines", "children"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Directory name, file name, or the class/function/method name."
+        },
+        "path": {
+          "type": "string",
+          "description": "POSIX path relative to the repo root; \"\" for the root dir. Class, function and method nodes carry their file's path."
+        },
+        "kind": { "enum": ["dir", "module", "class", "function", "method"] },
+        "lines": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "File lines for modules; endLine-startLine+1 for code nodes; the sum of children for dirs."
+        },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/node" },
+          "description": "Dirs first then modules, each by name; inside a module, by startLine. Test and migration modules have no children."
+        },
+        "role": {
+          "enum": ["test", "migration"],
+          "description": "Only on test and migration modules."
+        },
+        "id": {
+          "type": "string",
+          "description": "<file>::<Name>; only on class and function nodes."
+        },
+        "dependsOn": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "IDs of referenced repository functions and classes. Older reports omit this field."
+        },
+        "tests": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Test cases covering the unit."
+        },
+        "hazards": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Source-language behaviors to check for parity when porting the unit."
+        },
+        "startLine": {
+          "type": "integer",
+          "description": "On class, function and method nodes."
+        },
+        "endLine": {
+          "type": "integer",
+          "description": "On class, function and method nodes."
+        }
+      }
+    },
+    "route": {
+      "type": "object",
+      "required": [
+        "framework",
+        "kind",
+        "pattern",
+        "methods",
+        "name",
+        "handler",
+        "handlerId",
+        "file",
+        "line"
+      ],
+      "properties": {
+        "framework": { "type": "string" },
+        "kind": { "enum": ["url", "endpoint", "include", "page-type"] },
+        "pattern": {
+          "type": ["string", "null"],
+          "description": "The literal first argument; verbatim source text when not a literal; null for page types."
+        },
+        "methods": {
+          "type": ["array", "null"],
+          "items": { "type": "string" },
+          "description": "Upper-cased methods for endpoints; null for Django URLs and page types."
+        },
+        "name": { "type": ["string", "null"] },
+        "handler": {
+          "type": ["string", "null"],
+          "description": "Verbatim source text of the view argument (string literals keep their quotes, e.g. \"\\\"api.urls\\\"\"), the include() target for includes, the function or class name otherwise."
+        },
+        "handlerId": {
+          "type": ["string", "null"],
+          "description": "Unit id of the handler, or null for includes and unresolved targets."
+        },
+        "file": { "type": "string" },
+        "line": { "type": "integer" },
+        "template": {
+          "type": ["string", "null"],
+          "description": "Wagtail page types only."
+        },
+        "fields": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Wagtail page types only: attributes assigned from StreamField/RichTextField, sorted."
+        }
+      }
+    },
+    "util": {
+      "type": "object",
+      "required": ["id", "file", "why", "usedBy"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "file": { "type": "string" },
+        "why": { "enum": ["module-name", "pure-function"] },
+        "usedBy": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

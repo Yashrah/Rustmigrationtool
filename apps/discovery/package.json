@@ -1,0 +1,23 @@
+{
+  "name": "@rust-migration/discovery",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./contract": "./src/contract.ts",
+    "./schema.json": "./schema.json"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/main.ts",
+    "discover": "node --env-file-if-exists=.env src/cli.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts && python3 -m unittest discover -s engine -p \"test_*.py\""
+  },
+  "dependencies": {
+    "@rust-migration/jobs": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5"
+  }
+}

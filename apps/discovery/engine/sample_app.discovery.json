@@ -1,0 +1,324 @@
+{
+  "schemaVersion": "0.1",
+  "generatedAt": "2026-12-13T22:43:30Z",
+  "source": {
+    "repoUrl": "https://example.com/sample/app",
+    "commit": "0000000"
+  },
+  "summary": {
+    "language": "python",
+    "files": 7,
+    "lines": 105,
+    "routes": 4,
+    "utils": 3,
+    "frameworks": ["django", "flask"]
+  },
+  "hierarchy": {
+    "name": ".",
+    "path": "",
+    "kind": "dir",
+    "lines": 105,
+    "children": [
+      {
+        "name": "tests",
+        "path": "tests",
+        "kind": "dir",
+        "lines": 9,
+        "children": [
+          {
+            "name": "test_pricing.py",
+            "path": "tests/test_pricing.py",
+            "kind": "module",
+            "lines": 9,
+            "children": [],
+            "role": "test"
+          }
+        ]
+      },
+      {
+        "name": "pricing.py",
+        "path": "pricing.py",
+        "kind": "module",
+        "lines": 25,
+        "children": [
+          {
+            "name": "round_money",
+            "path": "pricing.py",
+            "kind": "function",
+            "lines": 3,
+            "children": [],
+            "id": "pricing.py::round_money",
+            "startLine": 5,
+            "endLine": 7,
+            "dependsOn": [],
+            "hazards": ["round_half_even"]
+          },
+          {
+            "name": "line_total",
+            "path": "pricing.py",
+            "kind": "function",
+            "lines": 6,
+            "children": [],
+            "id": "pricing.py::line_total",
+            "startLine": 10,
+            "endLine": 15,
+            "dependsOn": ["pricing.py::round_money"],
+            "tests": ["tests/test_pricing.py::test_line_total"]
+          },
+          {
+            "name": "bucket",
+            "path": "pricing.py",
+            "kind": "function",
+            "lines": 3,
+            "children": [],
+            "id": "pricing.py::bucket",
+            "startLine": 18,
+            "endLine": 20,
+            "dependsOn": [],
+            "tests": ["tests/test_pricing.py::test_bucket"],
+            "hazards": ["modulo_sign"]
+          },
+          {
+            "name": "to_json",
+            "path": "pricing.py",
+            "kind": "function",
+            "lines": 3,
+            "children": [],
+            "id": "pricing.py::to_json",
+            "startLine": 23,
+            "endLine": 25,
+            "dependsOn": [],
+            "hazards": ["json_format"]
+          }
+        ]
+      },
+      {
+        "name": "report.py",
+        "path": "report.py",
+        "kind": "module",
+        "lines": 36,
+        "children": [
+          {
+            "name": "Invoice",
+            "path": "report.py",
+            "kind": "class",
+            "lines": 8,
+            "children": [
+              {
+                "name": "__init__",
+                "path": "report.py",
+                "kind": "method",
+                "lines": 2,
+                "children": [],
+                "startLine": 11,
+                "endLine": 12
+              },
+              {
+                "name": "total",
+                "path": "report.py",
+                "kind": "method",
+                "lines": 2,
+                "children": [],
+                "startLine": 14,
+                "endLine": 15
+              }
+            ],
+            "id": "report.py::Invoice",
+            "startLine": 8,
+            "endLine": 15,
+            "dependsOn": ["pricing.py::line_total"]
+          },
+          {
+            "name": "print_report",
+            "path": "report.py",
+            "kind": "function",
+            "lines": 3,
+            "children": [],
+            "id": "report.py::print_report",
+            "startLine": 18,
+            "endLine": 20,
+            "dependsOn": []
+          },
+          {
+            "name": "stamp",
+            "path": "report.py",
+            "kind": "function",
+            "lines": 3,
+            "children": [],
+            "id": "report.py::stamp",
+            "startLine": 23,
+            "endLine": 25,
+            "dependsOn": []
+          },
+          {
+            "name": "fetch_rates",
+            "path": "report.py",
+            "kind": "function",
+            "lines": 4,
+            "children": [],
+            "id": "report.py::fetch_rates",
+            "startLine": 28,
+            "endLine": 31,
+            "dependsOn": []
+          },
+          {
+            "name": "refresh",
+            "path": "report.py",
+            "kind": "function",
+            "lines": 3,
+            "children": [],
+            "id": "report.py::refresh",
+            "startLine": 34,
+            "endLine": 36,
+            "dependsOn": ["report.py::fetch_rates"]
+          }
+        ]
+      },
+      {
+        "name": "urls.py",
+        "path": "urls.py",
+        "kind": "module",
+        "lines": 9,
+        "children": []
+      },
+      {
+        "name": "utils.py",
+        "path": "utils.py",
+        "kind": "module",
+        "lines": 6,
+        "children": [
+          {
+            "name": "slug",
+            "path": "utils.py",
+            "kind": "function",
+            "lines": 3,
+            "children": [],
+            "id": "utils.py::slug",
+            "startLine": 4,
+            "endLine": 6,
+            "dependsOn": [],
+            "hazards": ["whitespace_split"]
+          }
+        ]
+      },
+      {
+        "name": "views.py",
+        "path": "views.py",
+        "kind": "module",
+        "lines": 12,
+        "children": [
+          {
+            "name": "home",
+            "path": "views.py",
+            "kind": "function",
+            "lines": 2,
+            "children": [],
+            "id": "views.py::home",
+            "startLine": 7,
+            "endLine": 8,
+            "dependsOn": []
+          },
+          {
+            "name": "order_detail",
+            "path": "views.py",
+            "kind": "function",
+            "lines": 2,
+            "children": [],
+            "id": "views.py::order_detail",
+            "startLine": 11,
+            "endLine": 12,
+            "dependsOn": ["pricing.py::line_total", "utils.py::slug"],
+            "hazards": ["percent_format"]
+          }
+        ]
+      },
+      {
+        "name": "web.py",
+        "path": "web.py",
+        "kind": "module",
+        "lines": 8,
+        "children": [
+          {
+            "name": "health",
+            "path": "web.py",
+            "kind": "function",
+            "lines": 2,
+            "children": [],
+            "id": "web.py::health",
+            "startLine": 7,
+            "endLine": 8,
+            "dependsOn": []
+          }
+        ]
+      }
+    ]
+  },
+  "routes": [
+    {
+      "framework": "django",
+      "kind": "url",
+      "pattern": "",
+      "methods": null,
+      "name": "home",
+      "handler": "views.home",
+      "handlerId": "views.py::home",
+      "file": "urls.py",
+      "line": 6
+    },
+    {
+      "framework": "django",
+      "kind": "url",
+      "pattern": "orders/<int:order_id>/",
+      "methods": null,
+      "name": "order-detail",
+      "handler": "views.order_detail",
+      "handlerId": "views.py::order_detail",
+      "file": "urls.py",
+      "line": 7
+    },
+    {
+      "framework": "django",
+      "kind": "include",
+      "pattern": "api/",
+      "methods": null,
+      "name": null,
+      "handler": "\"api.urls\"",
+      "handlerId": null,
+      "file": "urls.py",
+      "line": 8
+    },
+    {
+      "framework": "flask",
+      "kind": "endpoint",
+      "pattern": "/health",
+      "methods": ["GET"],
+      "name": null,
+      "handler": "health",
+      "handlerId": "web.py::health",
+      "file": "web.py",
+      "line": 6
+    }
+  ],
+  "utils": [
+    {
+      "id": "pricing.py::line_total",
+      "file": "pricing.py",
+      "why": "pure-function",
+      "usedBy": 2
+    },
+    {
+      "id": "pricing.py::round_money",
+      "file": "pricing.py",
+      "why": "pure-function",
+      "usedBy": 1
+    },
+    {
+      "id": "utils.py::slug",
+      "file": "utils.py",
+      "why": "module-name",
+      "usedBy": 1
+    }
+  ],
+  "skippedFiles": [],
+  "profile": null
+}

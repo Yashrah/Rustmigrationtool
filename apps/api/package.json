@@ -1,0 +1,26 @@
+{
+  "name": "@rust-migration/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=.env dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.11",
+    "@modelcontextprotocol/server": "2.5.0",
+    "@rust-migration/discovery": "workspace:*",
+    "@rust-migration/jobs": "workspace:*",
+    "@vercel/board": "0.80.0",
+    "ajv": "8.20.0",
+    "hono": "5.0.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.5.0",
+    "@types/node": "24.19.5"
+  }
+}

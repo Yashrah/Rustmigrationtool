@@ -1,0 +1,292 @@
+{
+  "schemaVersion": "0.1",
+  "profile": null,
+  "source": {
+    "repoUrl": "https://example.com/sample/app",
+    "commit": "0000000"
+  },
+  "summary": {
+    "language": "typescript",
+    "files": 6,
+    "lines": 88,
+    "routes": 3,
+    "utils": 4,
+    "frameworks": ["express"]
+  },
+  "hierarchy": {
+    "name": ".",
+    "path": "",
+    "kind": "dir",
+    "lines": 88,
+    "children": [
+      {
+        "name": "src",
+        "path": "src",
+        "kind": "dir",
+        "lines": 88,
+        "children": [
+          {
+            "name": "__tests__",
+            "path": "src/__tests__",
+            "kind": "dir",
+            "lines": 15,
+            "children": [
+              {
+                "name": "pricing.test.ts",
+                "path": "src/__tests__/pricing.test.ts",
+                "kind": "module",
+                "lines": 15,
+                "children": [],
+                "role": "test"
+              }
+            ]
+          },
+          {
+            "name": "lib",
+            "path": "src/lib",
+            "kind": "dir",
+            "lines": 11,
+            "children": [
+              {
+                "name": "index.ts",
+                "path": "src/lib/index.ts",
+                "kind": "module",
+                "lines": 2,
+                "children": []
+              },
+              {
+                "name": "utils.ts",
+                "path": "src/lib/utils.ts",
+                "kind": "module",
+                "lines": 9,
+                "children": [
+                  {
+                    "name": "roundCents",
+                    "path": "src/lib/utils.ts",
+                    "kind": "function",
+                    "lines": 3,
+                    "children": [],
+                    "id": "src/lib/utils.ts::roundCents",
+                    "startLine": 4,
+                    "endLine": 6,
+                    "dependsOn": [],
+                    "hazards": ["round_half_up"]
+                  },
+                  {
+                    "name": "clamp",
+                    "path": "src/lib/utils.ts",
+                    "kind": "function",
+                    "lines": 2,
+                    "children": [],
+                    "id": "src/lib/utils.ts::clamp",
+                    "startLine": 8,
+                    "endLine": 9,
+                    "dependsOn": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "handlers.js",
+            "path": "src/handlers.js",
+            "kind": "module",
+            "lines": 14,
+            "children": [
+              {
+                "name": "total",
+                "path": "src/handlers.js",
+                "kind": "function",
+                "lines": 4,
+                "children": [],
+                "id": "src/handlers.js::total",
+                "startLine": 3,
+                "endLine": 6,
+                "dependsOn": ["src/pricing.ts::total"],
+                "hazards": ["float_format"]
+              },
+              {
+                "name": "parse",
+                "path": "src/handlers.js",
+                "kind": "function",
+                "lines": 7,
+                "children": [],
+                "id": "src/handlers.js::parse",
+                "startLine": 8,
+                "endLine": 14,
+                "dependsOn": ["src/pricing.ts::parseQuantity"],
+                "hazards": ["loose_equality"]
+              }
+            ]
+          },
+          {
+            "name": "pricing.ts",
+            "path": "src/pricing.ts",
+            "kind": "module",
+            "lines": 33,
+            "children": [
+              {
+                "name": "PricingError",
+                "path": "src/pricing.ts",
+                "kind": "class",
+                "lines": 1,
+                "children": [],
+                "id": "src/pricing.ts::PricingError",
+                "startLine": 4,
+                "endLine": 4,
+                "dependsOn": []
+              },
+              {
+                "name": "parseQuantity",
+                "path": "src/pricing.ts",
+                "kind": "function",
+                "lines": 7,
+                "children": [],
+                "id": "src/pricing.ts::parseQuantity",
+                "startLine": 7,
+                "endLine": 13,
+                "dependsOn": ["src/lib/utils.ts::clamp", "src/pricing.ts::PricingError"],
+                "tests": ["src/__tests__/pricing.test.ts::pricing > parse > clamps"],
+                "hazards": ["parse_number"]
+              },
+              {
+                "name": "total",
+                "path": "src/pricing.ts",
+                "kind": "function",
+                "lines": 3,
+                "children": [],
+                "id": "src/pricing.ts::total",
+                "startLine": 15,
+                "endLine": 17,
+                "dependsOn": ["src/lib/utils.ts::roundCents"],
+                "tests": ["src/__tests__/pricing.test.ts::pricing > adds tax"]
+              },
+              {
+                "name": "loadPrices",
+                "path": "src/pricing.ts",
+                "kind": "function",
+                "lines": 3,
+                "children": [],
+                "id": "src/pricing.ts::loadPrices",
+                "startLine": 19,
+                "endLine": 21,
+                "dependsOn": []
+              },
+              {
+                "name": "Cart",
+                "path": "src/pricing.ts",
+                "kind": "class",
+                "lines": 11,
+                "children": [
+                  {
+                    "name": "add",
+                    "path": "src/pricing.ts",
+                    "kind": "method",
+                    "lines": 3,
+                    "children": [],
+                    "startLine": 26,
+                    "endLine": 28
+                  },
+                  {
+                    "name": "total",
+                    "path": "src/pricing.ts",
+                    "kind": "method",
+                    "lines": 3,
+                    "children": [],
+                    "startLine": 30,
+                    "endLine": 32
+                  }
+                ],
+                "id": "src/pricing.ts::Cart",
+                "startLine": 23,
+                "endLine": 33,
+                "dependsOn": ["src/pricing.ts::total"]
+              }
+            ]
+          },
+          {
+            "name": "server.js",
+            "path": "src/server.js",
+            "kind": "module",
+            "lines": 15,
+            "children": [
+              {
+                "name": "health",
+                "path": "src/server.js",
+                "kind": "function",
+                "lines": 4,
+                "children": [],
+                "id": "src/server.js::health",
+                "startLine": 6,
+                "endLine": 9,
+                "dependsOn": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "routes": [
+    {
+      "framework": "express",
+      "kind": "endpoint",
+      "pattern": "/health",
+      "methods": ["GET"],
+      "name": null,
+      "handler": "health",
+      "handlerId": "src/server.js::health",
+      "file": "src/server.js",
+      "line": 11
+    },
+    {
+      "framework": "express",
+      "kind": "endpoint",
+      "pattern": "/total",
+      "methods": ["POST"],
+      "name": null,
+      "handler": "total",
+      "handlerId": "src/handlers.js::total",
+      "file": "src/server.js",
+      "line": 12
+    },
+    {
+      "framework": "express",
+      "kind": "endpoint",
+      "pattern": "/parse/:text",
+      "methods": ["GET"],
+      "name": null,
+      "handler": "parse",
+      "handlerId": "src/handlers.js::parse",
+      "file": "src/server.js",
+      "line": 13
+    }
+  ],
+  "utils": [
+    {
+      "id": "src/pricing.ts::total",
+      "file": "src/pricing.ts",
+      "why": "pure-function",
+      "usedBy": 2
+    },
+    {
+      "id": "src/lib/utils.ts::clamp",
+      "file": "src/lib/utils.ts",
+      "why": "module-name",
+      "usedBy": 1
+    },
+    {
+      "id": "src/lib/utils.ts::roundCents",
+      "file": "src/lib/utils.ts",
+      "why": "module-name",
+      "usedBy": 1
+    },
+    {
+      "id": "src/pricing.ts::parseQuantity",
+      "file": "src/pricing.ts",
+      "why": "pure-function",
+      "usedBy": 1
+    }
+  ],
+  "skippedFiles": []
+}

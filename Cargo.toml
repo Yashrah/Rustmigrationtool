@@ -1,0 +1,6 @@
+[workspace]
+members = ["crates/discovery", "crates/migrate"]
+resolver = "3"
+
+[profile.release]
+lto = "thin"

@@ -1,0 +1,10 @@
+[
+  {"name":"live root","tree":{"id":1,"slug":"","live":true,"children":[]},"path":[]},
+  {"name":"draft root","tree":{"id":1,"slug":"","live":false,"children":[]},"path":[]},
+  {"name":"live nested page","tree":{"id":1,"slug":"","live":true,"children":[{"id":2,"slug":"blog","live":true,"children":[{"id":3,"slug":"hello","live":true}]}]},"path":["blog","hello"]},
+  {"name":"unpublished target","tree":{"id":1,"slug":"","live":true,"children":[{"id":2,"slug":"draft","live":false}]},"path":["draft"]},
+  {"name":"missing child","tree":{"id":1,"slug":"","live":true,"children":[]},"path":["missing"]},
+  {"name":"same slug under another parent","tree":{"id":1,"slug":"","live":true,"children":[{"id":2,"slug":"a","live":true,"children":[{"id":3,"slug":"post","live":true}]},{"id":4,"slug":"b","live":true,"children":[{"id":5,"slug":"post","live":true}]}]},"path":["b","post"]},
+  {"name":"draft parent with live child","tree":{"id":1,"slug":"","live":true,"children":[{"id":2,"slug":"draft","live":false,"children":[{"id":3,"slug":"child","live":true}]}]},"path":["draft","child"]},
+  {"name":"unicode slug","tree":{"id":1,"slug":"","live":true,"children":[{"id":2,"slug":"café","live":true}]},"path":["café"]}
+]

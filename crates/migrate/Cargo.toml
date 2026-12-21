@@ -1,0 +1,10 @@
+[package]
+name = "migrate"
+version = "0.1.0"
+edition = "2024"
+description = "Port one unit of a repository to Rust, prove it behaves the same and measure the speedup"
+
+[dependencies]
+migrate-discovery = { path = "../discovery" }
+serde_json = { version = "1.0.157", features = ["preserve_order", "float_roundtrip"] }
+ureq = { version = "2.12", features = ["json"] }

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1040" viewBox="0 0 2000 1040">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#567090"/></marker>
+    <marker id="red-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#bb5d4c"/></marker>
+    <style>
+      text{font-family:Arial,sans-serif;fill:#1b2c43}.title{font-size:51px;font-weight:700}.subtitle{font-size:24px;fill:#61738a}.card{fill:#fff;stroke:#cbd8e8;stroke-width:3}.head{font-size:27px;font-weight:700}.body{font-size:20px;fill:#51647b}.small{font-size:19px;fill:#52667e}.label{font-size:20px;font-weight:700;fill:#647991}.badge{font-size:20px;font-weight:700}.wire{fill:none;stroke:#567090;stroke-width:4;marker-end:url(#arrow)}.retry{fill:none;stroke:#bb5d4c;stroke-width:4;marker-end:url(#red-arrow)}
+    </style>
+  </defs>
+  <rect width="2000" height="1040" fill="#f5f8fc"/>
+  <text x="80" y="91" class="title">Python → Rust migration workflow</text>
+  <text x="80" y="133" class="subtitle">Wagtail page-routing example · Factory agents · Vercel Board</text>
+
+  <rect x="80" y="205" width="278" height="185" rx="20" class="card"/>
+  <rect x="80" y="205" width="278" height="12" rx="6" fill="#7298db"/>
+  <text x="104" y="255" class="head">1  Discover</text>
+  <text x="104" y="295" class="body">Inspect Python routing</text>
+  <text x="104" y="325" class="body">and dependencies</text>
+
+  <rect x="390" y="205" width="278" height="185" rx="20" class="card"/>
+  <rect x="390" y="205" width="278" height="12" rx="6" fill="#7298db"/>
+  <text x="414" y="255" class="head">2  Plan</text>
+  <text x="414" y="295" class="body">Order work by</text>
+  <text x="414" y="325" class="body">dependencies</text>
+
+  <rect x="700" y="205" width="278" height="185" rx="20" class="card"/>
+  <rect x="700" y="205" width="278" height="12" rx="6" fill="#8d83ce"/>
+  <text x="724" y="255" class="head">3  Design tests</text>
+  <text x="724" y="295" class="body">Analyze missing cases;</text>
+  <text x="724" y="325" class="body">write baseline tests</text>
+
+  <rect x="1010" y="205" width="278" height="185" rx="20" class="card"/>
+  <rect x="1010" y="205" width="278" height="12" rx="6" fill="#8d83ce"/>
+  <text x="1034" y="255" class="head">4  Migrate</text>
+  <text x="1034" y="295" class="body">Factory agent writes</text>
+  <text x="1034" y="325" class="body">the Rust version</text>
+
+  <rect x="1320" y="205" width="278" height="185" rx="20" class="card"/>
+  <rect x="1320" y="205" width="278" height="12" rx="6" fill="#42a493"/>
+  <text x="1344" y="255" class="head">5  Test</text>
+  <text x="1344" y="295" class="body">Run Python and Rust</text>
+  <text x="1344" y="325" class="body">against the same cases</text>
+
+  <rect x="1630" y="205" width="290" height="185" rx="20" class="card"/>
+  <rect x="1630" y="205" width="290" height="12" rx="6" fill="#42a493"/>
+  <text x="1654" y="255" class="head">6  Verify</text>
+  <text x="1654" y="295" class="body">Compare behavior</text>
+  <text x="1654" y="325" class="body">and review evidence</text>
+
+  <path d="M358 298 H382" class="wire"/><path d="M668 298 H692" class="wire"/><path d="M978 298 H1002" class="wire"/><path d="M1288 298 H1312" class="wire"/><path d="M1598 298 H1622" class="wire"/>
+
+  <path d="M1775 390 V470 H1150 V400" class="retry"/>
+  <text x="1280" y="458" class="badge" fill="#ad4e40">FAIL: FIX AND RETEST</text>
+  <path d="M1650 390 V535 H530 V400" class="retry"/>
+  <text x="720" y="524" class="badge" fill="#ad4e40">REPLAN WHEN THE APPROACH NEEDS TO CHANGE</text>
+
+  <rect x="1260" y="596" width="320" height="122" rx="19" fill="#fff5ee" stroke="#e7b49f" stroke-width="3"/>
+  <text x="1284" y="643" class="head">After 5 failures</text>
+  <text x="1284" y="681" class="body">Summarize → human review</text>
+  <path d="M1710 390 V565 H1420 V586" class="retry"/>
+
+  <rect x="1630" y="596" width="290" height="122" rx="19" fill="#e8f6ef" stroke="#9bd3b4" stroke-width="3"/>
+  <text x="1654" y="643" class="head">Tests pass</text>
+  <text x="1654" y="681" class="body">Ready for review</text>
+  <path d="M1875 390 V586" class="wire"/>
+
+  <rect x="80" y="792" width="560" height="150" rx="20" fill="#edf3ff" stroke="#c1d2ef" stroke-width="3"/>
+  <text x="108" y="840" class="head">Vercel Board</text>
+  <text x="108" y="877" class="body">Task progress, agent updates, review requests</text>
+  <text x="108" y="910" class="small">Proposed workflow view</text>
+
+  <rect x="680" y="792" width="560" height="150" rx="20" fill="#f2efff" stroke="#d0c9ee" stroke-width="3"/>
+  <text x="708" y="840" class="head">Factory agents</text>
+  <text x="708" y="877" class="body">Plan · analyze tests · write Rust · diagnose</text>
+  <text x="708" y="910" class="small">Independent, focused roles</text>
+
+  <rect x="1280" y="792" width="640" height="150" rx="20" fill="#e9f7f4" stroke="#b0ded4" stroke-width="3"/>
+  <text x="1308" y="840" class="head">SQLite metrics</text>
+  <text x="1308" y="877" class="body">Agent / stage · tokens · duration · attempts</text>
+  <text x="1308" y="910" class="small">Usage is recorded when Factory reports it</text>
+</svg>

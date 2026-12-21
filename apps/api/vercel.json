@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "hono",
+  "buildCommand": "pnpm --filter @rust-migration/api... run build",
+  "outputDirectory": "dist",
+  "git": {
+    "deploymentEnabled": true
+  }
+}
